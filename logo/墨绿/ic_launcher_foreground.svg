@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<g transform="translate(512 512) scale(0.689) translate(-512 -512)">
+<g transform="translate(512 512) scale(1.16) translate(-512 -500)"><g transform="translate(512 500) scale(1.12) translate(-512 -437)">
+<path d="M512 130 C702 298 758 498 726 744 L666 702 L606 744 L546 702 L486 744 L426 702 L366 744 L298 702 C266 498 322 298 512 130 Z" fill="#0C7A3D"/>
+<path d="M512 176 L512 246" stroke="#FFFFFF" stroke-width="13"/>
+<g stroke="#FFFFFF" stroke-width="27" stroke-linecap="square" fill="none">
+<path d="M447 284 L512 372 L577 284"/><path d="M512 372 L512 478"/>
+<path d="M457 405 L567 405"/><path d="M457 442 L567 442"/></g>
+<g stroke="#FFFFFF" stroke-width="14"><path d="M384 552 L640 552"/><path d="M384 610 L640 610"/></g>
+<rect x="416" y="646" width="13" height="50" fill="#FFFFFF"/><rect x="437" y="646" width="7" height="50" fill="#FFFFFF"/><rect x="453" y="646" width="19" height="50" fill="#FFFFFF"/><rect x="481" y="646" width="8" height="50" fill="#FFFFFF"/><rect x="498" y="646" width="14" height="50" fill="#FFFFFF"/><rect x="522" y="646" width="23" height="50" fill="#FFFFFF"/><rect x="554" y="646" width="8" height="50" fill="#FFFFFF"/><rect x="571" y="646" width="15" height="50" fill="#FFFFFF"/><rect x="595" y="646" width="7" height="50" fill="#FFFFFF"/><rect x="610" y="646" width="18" height="50" fill="#FFFFFF"/>
+</g>
+</g>
+</g>
+</svg>

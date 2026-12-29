@@ -42,6 +42,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -117,6 +119,7 @@ fun LedgerHomeScreen(
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val pagerState = rememberPagerState(initialPage = tabIndex) { 3 }
+    var tabSwitchJob by remember { mutableStateOf<Job?>(null) }
 
     var settingsCenter by remember { mutableStateOf(Offset(56f, 110f)) }
     var statsCenter by remember { mutableStateOf(Offset(1100f, 110f)) }
@@ -285,9 +288,13 @@ fun LedgerHomeScreen(
                 positionFraction = pagerState.currentPage + pagerState.currentPageOffsetFraction,
                 onSelect = { index ->
                     onTabIndexChange(index)
-                    scope.launch {
+                    // 连点：取消旧动画后从当前位置继续滑向新页；取消异常不能 catch 后 scrollToPage（会瞬移）
+                    tabSwitchJob?.cancel()
+                    tabSwitchJob = scope.launch {
                         try {
                             pagerState.animateScrollToPage(index, animationSpec = tween(480, easing = FastOutSlowInEasing))
+                        } catch (_: CancellationException) {
+                            // 被下一次点击或手动拖动取消：停在当前位置即可，下一次动画会接管
                         } catch (_: Exception) {
                             pagerState.scrollToPage(index)
                         }

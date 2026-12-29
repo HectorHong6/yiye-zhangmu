@@ -323,6 +323,7 @@ private fun LedgerAppRoot(isDark: Boolean, onThemeChange: (Boolean) -> Unit) {
                 selectedYear = monthStart.year,
                 onYearChange = { y -> monthStart = LocalDate.of(y, monthStart.monthValue.coerceIn(1, 12), 1) },
                 onBack = closeStats,
+                dataVersion = dataVersion,
             )
         }
     }

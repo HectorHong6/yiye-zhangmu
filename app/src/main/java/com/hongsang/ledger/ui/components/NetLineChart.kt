@@ -245,6 +245,8 @@ fun NetLineChart(
                                     val dy = c.position.y - startYVal
                                     if (!moved && abs(dx) > slopPx && abs(dx) > abs(dy)) moved = true
                                     if (moved) {
+                                        // 吃掉横向拖动位移，避免外层 HorizontalPager 抢走手势翻面
+                                        c.consume()
                                         val idx = idxFor(c.position.x)
                                         if (idx != selectedIndex) selectedIndex = idx
                                     }

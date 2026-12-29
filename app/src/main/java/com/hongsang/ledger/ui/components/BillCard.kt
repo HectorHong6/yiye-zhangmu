@@ -45,7 +45,7 @@ private val dayOfWeekFmt = DateTimeFormatter.ofPattern("EEE", java.util.Locale.C
 
 fun fmtMoney(cents: Long): String {
     val abs = kotlin.math.abs(cents)
-    return moneyFormat.format(abs / 100.0 + (abs % 100) / 100.0)
+    return moneyFormat.format(abs / 100L + (abs % 100) / 100.0)
 }
 
 fun fmtNet(cents: Long): String = (if (cents >= 0) "+" else "-") + fmtMoney(cents)
